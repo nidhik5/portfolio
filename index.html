@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nidhi Kadam</title>
+  <meta name="description" content="Nidhi Kadam builds and stress-tests models that read tumor images.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#stories">Skip to the stories</a>
+
+  <div class="announce" role="note">
+    Open to computational biology and medical AI roles starting early 2027.
+    <a href="#contact">Get in touch →</a>
+  </div>
+
+  <header class="top">
+    <a class="brand" href="#">Nidhi Kadam</a>
+    <nav aria-label="Jump to">
+      <a href="#uchicago">UChicago</a>
+      <a href="#stories">Case studies</a>
+      <a href="#research">Research</a>
+      <a href="#hackathons">Hackathons</a>
+      <a href="#work">Projects</a>
+      <a href="#writing">Blog</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-text">
+        <p class="pill lav">Spatial biology · Vision-language models · Oncology</p>
+        <h1>I teach models to read tumors, then try to <mark>break them</mark>.</h1>
+        <p class="lead">I'm finishing an MS in Applied Data Science at the University of Chicago. This page collects case studies of models that failed in instructive ways, along with my research, hackathons and projects.</p>
+        <p class="actions">
+          <a class="btn" href="#stories">View case studies</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </p>
+      </div>
+      <div class="hero-photo">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+        <img src="img/headshot.jpg" alt="Portrait of Nidhi Kadam" width="320" height="320">
+      </div>
+    </section>
+
+    <!-- IMAGE BANNER -->
+    <div class="banner" aria-label="Microscopy images from my area of work">
+      <figure><img src="img/he-lung.jpg" alt="Lung tumor tissue stained pink and purple" loading="lazy"><figcaption>Tissue</figcaption></figure>
+      <figure><img src="img/hela-fluor.jpg" alt="Fluorescent cells with glowing nuclei" loading="lazy"><figcaption>Cells</figcaption></figure>
+      <figure><img src="img/smear.jpg" alt="Blood smear under a microscope" loading="lazy"><figcaption>Blood</figcaption></figure>
+    </div>
+
+    <!-- AT A GLANCE -->
+    <section class="glance" aria-label="At a glance">
+      <div class="card mint">
+        <h2>Right now</h2>
+        <p><strong>Clinical Data Science Intern, Aetna (CVS Health)</strong></p>
+        <p>Joined Oct 2026. Clinical data science internship in healthcare analytics.</p>
+      </div>
+      <div class="card peach">
+        <h2>Before that</h2>
+        <p><strong>Research Intern, Dana-Farber Cancer Institute</strong></p>
+        <p>Jun–Sep 2026. Computational research in spatial biology and tumor imaging.</p>
+      </div>
+      <div class="card sky">
+        <h2>Studying</h2>
+        <p><strong>MS Applied Data Science, UChicago</strong></p>
+        <p>GPA 4.0. Graduating December 2026.</p>
+      </div>
+    </section>
+
+    <!-- WHERE I'VE WORKED -->
+    <section id="places">
+      <h2 class="section-title">Where I've worked</h2>
+      <p class="section-sub">Newest first.</p>
+      <div class="stats" role="list">
+        <div class="stat" role="listitem"><b>≈ 2.8 years</b><span>of internships and research roles</span></div>
+        <div class="stat" role="listitem"><b>34 months</b><span>since June 2023, overlapping roles counted once</span></div>
+        <div class="stat" role="listitem"><b>10</b><span>organizations across data science, biology and AI</span></div>
+      </div>
+      <div class="places">
+        <a class="place mint has-pic" href="https://www.cvshealth.com"><span class="logo"><img src="img/logos/cvs-aetna.png" alt="CVS Health and Aetna logos" loading="lazy"></span><span class="org">Aetna <small>CVS Health</small></span><span class="role">Clinical Data Science Intern</span><span class="when">Oct 2026 – now</span></a>
+        <a class="place peach has-pic" href="https://www.dana-farber.org"><span class="logo"><img src="img/logos/dana-farber-hms.png" alt="Dana-Farber Cancer Institute and Harvard Medical School Teaching Hospital logos" loading="lazy"></span><span class="org">Dana-Farber <small>Cancer Institute</small></span><span class="role">Research Intern</span><span class="when">Jun – Sep 2026</span></a>
+        <a class="place lav has-pic" href="#uchicago"><span class="logo"><img src="img/logos/uchicago.png" alt="University of Chicago crest" loading="lazy"></span><span class="org">UChicago <small>Biological Sciences Div.</small></span><span class="role">Research Assistant</span><span class="when">Sep 2025 – May 2026</span></a>
+        <div class="place rose has-pic"><span class="logo"><img class="px" src="img/logos/gargoyle.png" alt="Gargoyle Consulting Club logo" loading="lazy"></span><span class="org">Gargoyle Consulting Club <small>Pro-bono project for Alstara</small></span><span class="role">Pro-bono Consultant</span><span class="when">Mar – May 2026</span></div>
+        <a class="place sky has-pic" href="https://www.iitb.ac.in"><span class="logo"><img src="img/logos/iit-bombay.png" alt="IIT Bombay logo" loading="lazy"></span><span class="org">IIT Bombay <small>Koita Centre for Digital Health</small></span><span class="role">Research Intern</span><span class="when">Mar – Aug 2025</span></a>
+        <div class="place butter has-pic"><span class="logo"><img class="sq" src="img/logos/heart-logo.png" alt="Arogo AI logo" loading="lazy"></span><span class="org">Arogo AI</span><span class="role">AI/ML Intern</span><span class="when">Jan – Jun 2025</span></div>
+        <a class="place mint has-pic" href="https://www.glenmarkpharma.com"><span class="logo"><img src="img/logos/glenmark.png" alt="Glenmark logo" loading="lazy"></span><span class="org">Glenmark <small>Pharmaceuticals</small></span><span class="role">Data Science Intern</span><span class="when">Jun – Aug 2024</span></a>
+        <div class="place peach has-pic"><span class="logo"><img class="px" src="img/logos/augenblick.png" alt="Augenblick logo" loading="lazy"></span><span class="org">Augenblick <small>Consulting</small></span><span class="role">Data Science Intern</span><span class="when">Summer 2024</span></div>
+        <a class="place lav has-pic" href="https://simppl.org"><span class="logo"><img class="px" src="img/logos/simppl.png" alt="SimPPL logo" loading="lazy"></span><span class="org">SimPPL</span><span class="role">Research Fellow</span><span class="when">Feb – Jun 2024</span></a>
+        <div class="place sky has-pic"><span class="logo"><img class="px" src="img/logos/ambuja.png" alt="Ambuja Foundation logo" loading="lazy"></span><span class="org">Ambuja <small>Cement Foundation</small></span><span class="role">Data Analyst Intern</span><span class="when">Jun – Aug 2023</span></div>
+      </div>
+    </section>
+
+    <!-- UCHICAGO -->
+    <section id="uchicago">
+      <h2 class="section-title">At the University of Chicago</h2>
+      <div class="uc-banner">
+        <div class="uc-text">
+          <p class="uc-eyebrow">MS in Applied Data Science</p>
+          <p class="uc-big">2025 – 2026 · GPA 4.0</p>
+          <p>Graduating December 2026. Alongside classes, I worked as a research assistant, ran a consulting project and won a campus competition.</p>
+        </div>
+        <div class="uc-logo">
+          <img src="img/logos/uchicago-wordmark.svg" alt="The University of Chicago" width="250" height="63">
+        </div>
+      </div>
+
+      <h3 class="mini-title">Coursework</h3>
+      <ul class="chips">
+        <li>Machine Learning</li><li>Natural Language Processing</li><li>Time Series Analysis &amp; Forecasting</li><li>MLOps</li>
+        <li>Big Data &amp; Cloud Computing (Spark, Hive)</li><li>Causal Models in Data Science</li><li>Statistical Models for Data Science</li>
+        <li>Applied Generative AI Agents &amp; Multimodal Intelligence</li><li>Scalable Data Systems &amp; AI Pipelines</li><li>Leadership and Consulting</li>
+      </ul>
+
+      <div class="hacks">
+        <article class="hack lav">
+          <span class="badge">Research</span>
+          <h3>Research Assistant, Biological Sciences Division</h3>
+          <p class="meta">Sep 2025 – May 2026 · Cells to Organs AI grant</p>
+          <ul class="pubs">
+            <li>Statistical analysis of immunotherapy response in triple-negative breast cancer, with false-discovery-rate control.</li>
+            <li>Rebuilt a CODEX spatial-proteomics pipeline from R to Python for reproducibility.</li>
+            <li>Spatial analysis of immune cells in the tumor microenvironment.</li>
+            <li>Presented at biweekly interdisciplinary meetings.</li>
+          </ul>
+        </article>
+        <article class="hack rose">
+          <span class="badge">Consulting</span>
+          <h3>Gargoyle Consulting Club</h3>
+          <p class="meta">Pro-bono project for Alstara · Mar – May 2026</p>
+          <ul class="pubs">
+            <li>Pro-bono consulting for a rare-disease foundation.</li>
+            <li>Scoped an AI approach to integrate public biomedical databases and prioritize drug targets.</li>
+            <li>Presented recommendations to the foundation's leadership.</li>
+          </ul>
+        </article>
+        <article class="hack mint">
+          <span class="badge">Recognition</span>
+          <h3>Competitions and talks</h3>
+          <ul class="pubs">
+            <li><strong>Winner,</strong> Mind Bytes Data Visualization Challenge (Spring 2026).</li>
+            <li>Poster at the NSF-Simons NITMB symposium (Winter 2026).</li>
+            <li>Poster at the AI Scientist Summer Workshop, Microsoft Research (Summer 2026).</li>
+          </ul>
+          <p class="meta" style="margin-top:.8rem"><a href="#research">See them in Research →</a></p>
+        </article>
+      </div>
+    </section>
+
+    <!-- STORIES -->
+    <section id="stories">
+      <h2 class="section-title">Case studies: when models fail</h2>
+      <p class="section-sub">Each case has three parts: what I saw, what went wrong, what fixed it.</p>
+
+      <article class="story lav">
+        <header>
+          <span class="sticker">Case 1</span>
+          <div class="num"><s>0.99</s> <span aria-label="to">→</span> <b>0.00</b></div>
+          <h3>The malaria detector that only learned the stain</h3>
+        </header>
+        <div class="steps">
+          <div class="step"><span class="tag">What I saw</span><p>A classifier scored <strong>0.99 AUC</strong> on its home dataset of blood-smear images.</p></div>
+          <div class="step"><span class="tag bad">What went wrong</span><p>At a new site it caught <strong>none</strong> of the parasites. It had learned the lab's staining color, not the parasite. Color augmentation didn't help.</p></div>
+          <div class="step"><span class="tag good">What fixed it</span><p>I rebuilt it around a U-Net segmenter and counted parasites. On the same 600 images, sensitivity went from 0.00 to <strong>0.947</strong>.</p></div>
+        </div>
+        <div class="figs">
+          <figure class="fig"><img src="img/smear.jpg" alt="Microscope image of a thick blood smear with two arrows pointing at malaria parasites" loading="lazy"><figcaption>What the detector looks for: tiny <em>P. falciparum</em> parasites (arrows). Illustration, not my data.</figcaption></figure>
+          <figure class="fig light"><img src="img/malaria-eval.png" alt="Bar charts: infection classifier AUC 0.99; segmentation Dice 0.43; held-out NIH site Dice 0.43 vs 0.43 in-domain" loading="lazy"><figcaption>My results. The segmentation score barely moves at the new site (0.43 vs 0.43 Dice).</figcaption></figure>
+        </div>
+        <a class="more" href="https://github.com/nidhik5/malaria-crosssite-generalization">Read the write-up →</a>
+      </article>
+
+      <article class="story peach">
+        <header>
+          <span class="sticker">Case 2</span>
+          <div class="num"><s>Tune the model</s> <span aria-label="to">→</span> <b>Fix the input</b></div>
+          <h3>The language model held back by cell segmentation</h3>
+        </header>
+        <div class="steps">
+          <div class="step"><span class="tag">What I saw</span><p>A vision-language model I was fine-tuning on tumor images plateaued well below what I expected.</p></div>
+          <div class="step"><span class="tag bad">What went wrong</span><p>The model wasn't the problem. The cell segmentation feeding it was.</p></div>
+          <div class="step"><span class="tag good">What fixed it</span><p>Moving to a stronger, GPU-based segmentation method gave a large jump in accuracy without changing the model.</p></div>
+        </div>
+        <div class="figs">
+          <figure class="fig"><img src="img/hela-fluor.jpg" alt="Fluorescence microscopy of cells with blue nuclei, green cytoskeleton and red mitochondria" loading="lazy"><figcaption>Fluorescence microscopy: each color is a different molecule. Illustration of cultured cells, not my data.</figcaption></figure>
+          <div class="viz">
+            <svg class="pipe" viewBox="0 0 640 130" role="img" aria-label="Pipeline: raw multiplex image, segment cells (the bottleneck), single-cell table, neighborhoods, vision-language model">
+              <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#6b6780"/></marker></defs>
+              <g class="node"><rect x="2" y="30" width="104" height="52" rx="12"/><text x="54" y="52">raw image</text><text x="54" y="68" class="s">multiplex</text></g>
+              <g class="node hot"><rect x="140" y="30" width="112" height="52" rx="12"/><text x="196" y="52">segment cells</text><text x="196" y="68" class="s">the bottleneck</text></g>
+              <g class="node"><rect x="286" y="30" width="104" height="52" rx="12"/><text x="338" y="52">cell table</text><text x="338" y="68" class="s">per-cell markers</text></g>
+              <g class="node"><rect x="424" y="30" width="96" height="52" rx="12"/><text x="472" y="52">neighborhoods</text><text x="472" y="68" class="s">clusters</text></g>
+              <g class="node"><rect x="548" y="30" width="90" height="52" rx="12"/><text x="593" y="52">VLM</text><text x="593" y="68" class="s">answers questions</text></g>
+              <path d="M106 56H138M252 56H284M390 56H422M520 56H546" marker-end="url(#ah)"/>
+              <text x="196" y="108" class="warn">← fix here first</text>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <article class="story mint">
+        <header>
+          <span class="sticker">Case 3</span>
+          <div class="num"><s>Dice 0.89</s> <span aria-label="but">→</span> <b>6 of 6 wrong</b></div>
+          <h3>The brain-tumor model that assumed "tumor means enhancement"</h3>
+        </header>
+        <div class="steps">
+          <div class="step"><span class="tag">What I saw</span><p>A 3D U-Net on BraTS reached a median whole-tumor Dice of <strong>0.89</strong>. That looks publishable.</p></div>
+          <div class="step"><span class="tag bad">What went wrong</span><p>In the low-grade cases it predicted enhancing tumor in <strong>all 6</strong> that had none. It had learned a shortcut.</p></div>
+          <div class="step"><span class="tag good">Lesson</span><p>A good average can hide a systematic failure. Always look at the subgroup that should be different.</p></div>
+        </div>
+        <figure class="fig wide"><img src="img/brats-et262.png" alt="Brain MRI of a low-grade glioma: FLAIR, ground truth with no enhancing tumor, and a prediction that includes enhancing tumor in yellow" loading="lazy"><figcaption>A low-grade case. Middle: ground truth has no enhancing tumor. Right: my model adds some (yellow).</figcaption></figure>
+        <a class="more" href="https://github.com/nidhik5/brats">See the code →</a>
+      </article>
+
+      <article class="story sky">
+        <header>
+          <span class="sticker">Case 4</span>
+          <div class="num"><s>Many hits</s> <span aria-label="to">→</span> <b>Few that hold up</b></div>
+          <h3>Most drug-target signals didn't survive scrutiny</h3>
+        </header>
+        <div class="steps">
+          <div class="step"><span class="tag">What I saw</span><p>Millions of cells from a breast-cancer imaging cohort, and many candidate drug targets that looked promising near activated immune cells.</p></div>
+          <div class="step"><span class="tag bad">What went wrong</span><p>With that many cells, lots of things look significant by chance.</p></div>
+          <div class="step"><span class="tag good">What fixed it</span><p>Multiple-testing correction and confound checks. Very few candidates survived.</p></div>
+        </div>
+        <div class="figs two">
+          <figure class="fig"><img src="img/he-lung.jpg" alt="Hematoxylin and eosin stained lung adenocarcinoma tissue under a microscope" loading="lazy"><figcaption>Lung adenocarcinoma, H&amp;E stain. Cell positions come from slides like this. Illustration, not my data.</figcaption></figure>
+          <ol class="gauntlet" aria-label="Checks each candidate had to pass">
+            <li>Candidate drug targets</li>
+            <li>Wilcoxon test</li>
+            <li>Benjamini–Hochberg correction</li>
+            <li>Partial-correlation confound checks</li>
+            <li class="win">Candidates that hold up</li>
+          </ol>
+        </div>
+      </article>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research">
+      <h2 class="section-title">Research</h2>
+      <p class="section-sub">Posters, competitions, conferences and papers.</p>
+      <div class="hacks">
+        <article class="hack rose">
+          <div class="hack-photos wide">
+            <img src="img/res-msr-workshop.jpg" alt="Presenting a research poster on spatial dissection of the triple-negative breast cancer microenvironment using CODEX multiplex imaging" loading="lazy">
+          </div>
+          <span class="badge">Poster</span>
+          <h3>AI Scientist Summer Workshop</h3>
+          <p class="meta">Microsoft Research New England, Cambridge · Summer 2026</p>
+          <p><em>Spatial Dissection of the Triple Negative Breast Cancer Tumor Microenvironment Using CODEX Multiplex Imaging.</em> We showed how AI can speed up spatial proteomics.</p>
+          <p><strong>Takeaway:</strong> AI agents for biology will need reliable biological verifiers. CODEX imaging could check candidate response-predictive signatures at single-cell resolution.</p>
+        </article>
+        <article class="hack mint">
+          <div class="hack-photos wide">
+            <img src="img/res-mindbytes.jpg" alt="Accepting a prize at the Mind Bytes Data Visualization Challenge" loading="lazy">
+          </div>
+          <span class="badge">Winner</span>
+          <h3>Mind Bytes Data Visualization Challenge</h3>
+          <p class="meta">University of Chicago · Spring 2026</p>
+          <p>Won the university's data-visualization challenge.</p>
+        </article>
+        <article class="hack butter">
+          <div class="hack-photos wide">
+            <img src="img/res-nitmb-poster.jpg" alt="Standing in front of the poster on virtual multiplex immunofluorescence at the NITMB symposium" loading="lazy">
+          </div>
+          <span class="badge">Poster</span>
+          <h3>NSF-Simons NITMB symposium</h3>
+          <p class="meta">National Institute for Theory and Mathematics in Biology · Winter 2026</p>
+          <p><em>Virtual Multiplex Immunofluorescence Identifies Lymphocyte Subsets Predictive of Response to Neoadjuvant Therapy.</em> AI on biomedical images, aimed at translational research.</p>
+        </article>
+        <article class="hack lav">
+          <div class="hack-photos two tall">
+            <img src="img/res-rescon-plaque.jpg" alt="ResCon 2024 trophy: 3rd place, in acknowledgement of an outstanding research presentation at IIT Bombay" loading="lazy">
+            <img src="img/res-poster.jpg" alt="Standing next to the MotionScript research poster at a conference" loading="lazy">
+          </div>
+          <span class="badge">3rd place</span>
+          <h3>ResCon 2024, IIT Bombay</h3>
+          <p class="meta">Research presentation · January 2024</p>
+          <p>A sign-language interpretation system: CNN and ANN models trained on 87K+ images, beating a VGG16 baseline. Presented as the <strong>MotionScript</strong> poster.</p>
+        </article>
+        <article class="hack sky">
+          <div class="hack-photos">
+            <img src="img/res-icatm-certificate.jpg" alt="Best Paper Award certificate from the ICATM 2024 conference" loading="lazy">
+            <img src="img/res-paper-page.jpg" alt="Journal page for the paper Comparative Analysis of Data Augmentation Techniques in CNN-Based Classification of Atelectasis, marked Article in Press" loading="lazy">
+          </div>
+          <span class="badge">Best Paper Award</span>
+          <h3>ICATM 2024</h3>
+          <p class="meta">A. C. Patil College of Engineering · April 2024</p>
+          <p><strong>Data augmentation for chest X-ray classification.</strong> I co-authored and presented a study of how augmentation improves CNN detection of atelectasis (a collapsed lung). The paper is accepted and in press.</p>
+        </article>
+        <article class="hack peach">
+          <div class="hack-photos">
+            <img src="img/res-chest-xray.jpg" alt="A portable chest X-ray, the kind of image used in the atelectasis study" loading="lazy">
+          </div>
+          <span class="badge">More research</span>
+          <h3>Papers, posters and reviewing</h3>
+          <ul class="pubs">
+            <li><strong>Second author</strong>, NSCLC spatial-biology manuscript. Abstract accepted at Cell Press.</li>
+            <li>IEEE FMLDS 2024: <em>Enhanced Sign Language Interpretation with Multi-Headed CNN &amp; LLM</em> (cited 4×).</li>
+            <li><em>MotionScript: Sign Language to Voice Converter</em>, International Journal of Computer Applications.</li>
+            <li>Reviewer for an ICML workshop and INSTCon 2026.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- HACKATHONS -->
+    <section id="hackathons">
+      <h2 class="section-title">Hackathons</h2>
+      <p class="section-sub">Short build-and-pitch competitions.</p>
+      <div class="hacks">
+        <article class="hack butter">
+          <div class="hack-photos two">
+            <img src="img/hack-err404-stage.jpg" alt="Winners on stage at the ERR 404 5.0 hackathon holding a trophy and a winner's cheque" loading="lazy">
+            <img src="img/hack-err404-winner.jpg" alt="Winning team holding the ERR 404 5.0 winner's cheque" loading="lazy">
+          </div>
+          <span class="badge">1st place</span>
+          <h3>ERR 404 5.0</h3>
+          <p class="meta">M. H. Saboo Siddik College of Engineering · March 2023 · 24 hours</p>
+          <p>An electronic health records system with built-in OCR, so paper records can be scanned into the database.</p>
+        </article>
+        <article class="hack mint">
+          <div class="hack-photos">
+            <img src="img/hack-augenblick.jpg" alt="Receiving trophies at the Augenblick hackathon pitch session" loading="lazy">
+          </div>
+          <span class="badge">1st of 50+ teams</span>
+          <h3>Augenblick Hackathon</h3>
+          <p class="meta">March 2024 · 8 hours</p>
+          <p><strong>BinSense:</strong> a waste-management project built on three computer-vision models, with a Flask and React app.</p>
+        </article>
+        <article class="hack rose">
+          <div class="hack-photos wide">
+            <img src="img/hack-myntra.jpg" alt="Title slide for the Myntra HackerRamp 2024 project, Trend-Z: Keeping up with Gen-Z" loading="lazy">
+          </div>
+          <span class="badge">Top 1% · pre-finalist</span>
+          <h3>Myntra HackerRamp 2024</h3>
+          <p class="meta">Jun – Aug 2024</p>
+          <p><strong>Trend-Z:</strong> data science applied to fashion. Stable Diffusion virtual try-on plus Instagram trend scoring.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="work">
+      <h2 class="section-title">Projects</h2>
+      <p class="section-sub">Selected work with public code. The two case-study repositories above (malaria and BraTS) are on GitHub too.</p>
+      <div class="projects">
+        <a class="project" href="https://github.com/nidhik5/Sign_to_text">
+          <h3>Sign-to-text</h3>
+          <p>End-to-end ASL recognition on Sign MNIST with DVC data versioning, MLflow experiment tracking, Hyperband tuning and Docker.</p>
+          <ul class="ptags"><li>MLOps</li><li>MLflow</li><li>DVC</li><li>Docker</li></ul>
+          <span class="code">View on GitHub →</span>
+        </a>
+        <a class="project" href="https://github.com/nidhik5/Causal-AV-Captioning">
+          <h3>Causal-AV captioning</h3>
+          <p>Tests whether video-language models really use audio. VideoMAE and AST encoders feed a GIT decoder, and counterfactual audio swaps estimate each modality's causal effect.</p>
+          <ul class="ptags"><li>Multimodal</li><li>Causal inference</li></ul>
+          <span class="code">View on GitHub →</span>
+        </a>
+        <a class="project" href="https://github.com/nidhik5/explainability_in_chest_xrays">
+          <h3>Explainable chest X-ray detector</h3>
+          <p>Keras CNN for infiltration detection on ChestX-ray8, with Grad-CAM heatmaps that show why the model made each call.</p>
+          <ul class="ptags"><li>Medical imaging</li><li>Grad-CAM</li><li>Keras</li></ul>
+          <span class="code">View on GitHub →</span>
+        </a>
+      </div>
+      <p class="all-repos"><a href="https://github.com/nidhik5?tab=repositories">All repositories on GitHub →</a></p>
+    </section>
+
+    <!-- BLOG -->
+    <section id="writing">
+      <h2 class="section-title">Writing</h2>
+      <a class="post" href="https://medium.com/@nidhikadam68/can-the-arrangement-of-cells-tell-us-something-about-cancer-1c3dd035aea3">
+        <span class="pill rose">Blog · Medium</span>
+        <h3>Can the arrangement of cells tell us something about cancer?</h3>
+        <span class="more">Read the post →</span>
+      </a>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="closing">
+      <h2>Looking for a computational biology or medical AI team for 2027.</h2>
+      <p>MS Applied Data Science, UChicago, graduating December 2026.</p>
+      <p class="actions">
+        <a class="btn" href="mailto:nidhikadamrp@gmail.com">Get in touch</a>
+        <a class="btn ghost" href="https://github.com/nidhik5">GitHub</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="year"></span> Nidhi Kadam · Chicago</p>
+    <p class="credits">Organization names and logos belong to their owners and are shown only to say where I've worked. Illustrations from Wikimedia Commons: thick smear by Jenkayaks (CC BY-SA 3.0); HeLa cells by 8x57is (CC BY-SA 4.0); lung adenocarcinoma H&amp;E by Librepath (CC BY-SA 3.0). Results charts and brain MRI figure are from my own repositories.</p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
