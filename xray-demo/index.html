@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explainable chest X-ray · Nidhi Kadam</title>
+  <meta name="description" content="An interactive look at a Grad-CAM heatmap from a chest X-ray classifier, and what a heatmap can and cannot tell you.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .demo { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.2rem 3rem; }
+    .demo h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: .4rem 0 .6rem; }
+    .demo h2 { font-size: 1.4rem; margin: 2rem 0 .6rem; }
+    .back { display: inline-block; margin-bottom: 1rem; color: var(--muted); }
+    .note { color: var(--muted); font-size: .98rem; max-width: 46rem; }
+    .cmp { position: relative; max-width: 640px; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #000; margin: 1rem 0 .4rem; touch-action: pan-y; user-select: none; }
+    .cmp img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cmp .over { clip-path: inset(0 0 0 var(--pos, 50%)); }
+    .cmp .bar { position: absolute; top: 0; bottom: 0; left: var(--pos, 50%); width: 3px; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.35); transform: translateX(-50%); pointer-events: none; }
+    .cmp .knob { position: absolute; top: 50%; left: var(--pos, 50%); width: 38px; height: 38px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.35); transform: translate(-50%, -50%); pointer-events: none; display: grid; place-items: center; font-weight: 700; color: var(--ink); }
+    .cmp .lab { position: absolute; top: .6rem; background: rgba(46,42,59,.85); color: #fff; font-size: .8rem; padding: .15rem .6rem; border-radius: 6px; }
+    .cmp .lab.l { left: .6rem; } .cmp .lab.r { right: .6rem; }
+    .cmp input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
+    .cmp:focus-within { outline: 3px solid var(--link); outline-offset: 3px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .cards div { background: var(--lav); border-radius: 14px; padding: 1rem 1.2rem; }
+    .cards div.warn { background: var(--butter); }
+    .cards h3 { font-size: 1.1rem; margin-bottom: .4rem; }
+    .cards p { margin: 0; font-size: .98rem; }
+    .links { margin-top: 1.5rem; display: flex; gap: .7rem; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <main class="demo">
+    <a class="back" href="../#work">&larr; Back to portfolio</a>
+    <h1>Explainable chest X-ray</h1>
+    <p class="note">A custom Keras CNN classifies chest X-rays as Infiltration or No Finding (ChestX-ray8), and Grad-CAM shows where in the image it looked. Drag the slider, or use the arrow keys, to compare the original image with the heatmap. This is a single saved example from the project, not a live model, and it is a research exercise, not a diagnostic tool.</p>
+
+    <div class="cmp" id="cmp" style="--pos:50%">
+      <img src="xray.jpg" alt="Chest X-ray of a patient lying supine with a portable AP view, with monitoring wires and a pacemaker visible" width="800" height="800">
+      <img class="over" src="gradcam.jpg" alt="The same X-ray overlaid with a Grad-CAM heatmap. Warm red and yellow areas mark where the model focused, including both lungs, the upper corners and the image border" width="800" height="800">
+      <span class="lab l">Original</span><span class="lab r">Grad-CAM</span>
+      <div class="bar"></div><div class="knob" aria-hidden="true">&harr;</div>
+      <input type="range" min="0" max="100" value="50" step="1" aria-label="Reveal the heatmap: slide left to show more of the heatmap, right to show more of the original">
+    </div>
+    <p class="note">Warm colors (red, then yellow) mark the regions that pushed the model's prediction most.</p>
+
+    <h2>What to take from it</h2>
+    <div class="cards">
+      <div><h3>How Grad-CAM works</h3><p>It takes the gradient of the prediction with respect to the last convolutional layer, weights that layer's feature maps by it, and overlays the result on the image.</p></div>
+      <div class="warn"><h3>A heatmap is not proof</h3><p>On this example the model also lights up the "PORTABLE" label and the image border, not just lung tissue. That is a reminder to check what a model attends to, because it may be leaning on shortcuts like scanner markings.</p></div>
+      <div><h3>The model</h3><p>A Sequential CNN built from scratch with Conv2D, batch-normalization and max-pooling layers, plus L2 regularization on the dense layers. The implementation is in the repository's notebook.</p></div>
+    </div>
+
+    <div class="links">
+      <a class="btn" href="https://github.com/nidhik5/explainability_in_chest_xrays">View the code on GitHub</a>
+      <a class="btn ghost" href="../#work">Back to projects</a>
+    </div>
+  </main>
+  <script>
+    var box = document.getElementById('cmp'), range = box.querySelector('input');
+    range.addEventListener('input', function () { box.style.setProperty('--pos', range.value + '%'); });
+  </script>
+</body>
+</html>
