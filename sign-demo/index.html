@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign-to-text demo · Nidhi Kadam</title>
+  <meta name="description" content="Runs a trained ASL fingerspelling CNN in your browser. No server, nothing is uploaded.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .demo { max-width: 860px; margin: 0 auto; padding: 1.5rem 1.2rem 3rem; }
+    .demo h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); margin: .4rem 0 .6rem; }
+    .demo .back { display: inline-block; margin-bottom: 1rem; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: .5rem; margin: 1rem 0 1.5rem; }
+    .grid button { padding: 0; border: 2px solid transparent; border-radius: 10px; background: #fff; cursor: pointer; line-height: 0; overflow: hidden; }
+    .grid button:hover { border-color: var(--lav-d); }
+    .grid button[aria-pressed="true"] { border-color: var(--lav-d); box-shadow: 0 0 0 2px var(--lav); }
+    .grid canvas { width: 100%; height: auto; aspect-ratio: 1; image-rendering: pixelated; display: block; }
+    .result { display: grid; grid-template-columns: 160px 1fr; gap: 1.5rem; align-items: center; background: var(--lav); border-radius: 16px; padding: 1.4rem; }
+    .result canvas { width: 160px; height: 160px; image-rendering: pixelated; border-radius: 12px; background: #fff; }
+    .big { font-family: "Bricolage Grotesque", sans-serif; font-size: 4rem; line-height: 1; margin: 0; }
+    .verdict { margin: .2rem 0 .8rem; color: var(--muted); }
+    .bars { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+    .bars li { display: grid; grid-template-columns: 1.4rem 1fr 3.2rem; gap: .6rem; align-items: center; font-size: .95rem; }
+    .bars .track { background: #fff; border-radius: 6px; height: .8rem; overflow: hidden; }
+    .bars .fill { background: var(--lav-d); height: 100%; }
+    .note { color: var(--muted); font-size: .95rem; max-width: 40rem; }
+    .actions { margin-top: 1rem; display: flex; gap: .7rem; flex-wrap: wrap; }
+    button.btn { font: inherit; cursor: pointer; }
+    @media (max-width: 560px) { .result { grid-template-columns: 1fr; justify-items: start; } }
+  </style>
+</head>
+<body>
+  <main class="demo">
+    <a class="back" href="../#work">&larr; Back to portfolio</a>
+    <h1>Sign-to-text demo</h1>
+    <p class="note">A convolutional network trained on the Sign Language MNIST dataset reads 28×28 grayscale images of ASL letters. It runs here in your browser: the weights (2.5&nbsp;MB) are loaded once and nothing is sent anywhere. J and Z are not in the dataset because they involve motion.</p>
+
+    <h2 id="pick-title" style="margin-top:1.5rem">Pick a test image</h2>
+    <p class="note">These are 72 images from the dataset's test split, three per letter.</p>
+    <div class="grid" id="grid" role="group" aria-labelledby="pick-title"></div>
+
+    <section class="result" aria-live="polite">
+      <canvas id="view" width="28" height="28" aria-label="Selected image"></canvas>
+      <div>
+        <p class="big" id="letter">…</p>
+        <p class="verdict" id="verdict">Loading the model…</p>
+        <ul class="bars" id="bars"></ul>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button class="btn" id="rand" type="button" style="display:none">Try a random one</button>
+      <a class="btn secondary" href="https://github.com/nidhik5/Sign_to_text">View the code on GitHub</a>
+    </div>
+    <p class="note" style="margin-top:1.2rem">Accuracy on this test split is 99.9% (the figure from the repository's training notebook, which I reproduced here). Photos from a webcam look quite different from this dataset, so I only offer its own images.</p>
+  </main>
+
+  <script>
+  (function () {
+    var LETTERS = [0,1,2,3,4,5,6,7,8,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24].map(function (n) { return String.fromCharCode(65 + n); });
+    var P = {};          // name -> Float32Array view
+    var samples, labels, selected = -1;
+
+    function conv(x, H, W, C, kernel, bias, O) {
+      // 3x3, stride 1, 'same' padding, ReLU. kernel layout: [kh][kw][in][out]
+      var out = new Float32Array(H * W * O);
+      for (var y = 0; y < H; y++) for (var xx = 0; xx < W; xx++) {
+        var ob = (y * W + xx) * O;
+        for (var o = 0; o < O; o++) out[ob + o] = bias[o];
+        for (var i = 0; i < 3; i++) { var yy = y + i - 1; if (yy < 0 || yy >= H) continue;
+          for (var j = 0; j < 3; j++) { var x2 = xx + j - 1; if (x2 < 0 || x2 >= W) continue;
+            var ib = (yy * W + x2) * C, kb = (i * 3 + j) * C * O;
+            for (var c = 0; c < C; c++) { var v = x[ib + c]; if (v === 0) continue; var kc = kb + c * O;
+              for (var o2 = 0; o2 < O; o2++) out[ob + o2] += v * kernel[kc + o2]; } } }
+        for (var o3 = 0; o3 < O; o3++) if (out[ob + o3] < 0) out[ob + o3] = 0;
+      }
+      return out;
+    }
+    function bn(x, n, name) {
+      var g = P[name + '.gamma'], b = P[name + '.beta'], m = P[name + '.moving_mean'], v = P[name + '.moving_variance'];
+      var C = g.length, s = new Float32Array(C), t = new Float32Array(C);
+      for (var c = 0; c < C; c++) { s[c] = g[c] / Math.sqrt(v[c] + 1e-3); t[c] = b[c] - m[c] * s[c]; }
+      for (var i = 0; i < x.length; i++) { var c2 = i % C; x[i] = x[i] * s[c2] + t[c2]; }
+      return x;
+    }
+    function pool(x, H, W, C) {
+      // 2x2 max pool, 'valid': odd sizes drop the last row/column (7 -> 3), like Keras
+      var h = H >> 1, w = W >> 1, out = new Float32Array(h * w * C);
+      for (var y = 0; y < h; y++) for (var xx = 0; xx < w; xx++) for (var c = 0; c < C; c++) {
+        var a = x[((2*y) * W + 2*xx) * C + c], b = x[((2*y) * W + 2*xx + 1) * C + c],
+            d = x[((2*y+1) * W + 2*xx) * C + c], e = x[((2*y+1) * W + 2*xx + 1) * C + c];
+        out[(y * w + xx) * C + c] = Math.max(a, b, d, e);
+      }
+      return out;
+    }
+    function dense(x, name, relu) {
+      var K = P[name + '.kernel'], B = P[name + '.bias'], O = B.length, out = new Float32Array(O);
+      for (var o = 0; o < O; o++) out[o] = B[o];
+      for (var i = 0; i < x.length; i++) { var v = x[i]; for (var o2 = 0; o2 < O; o2++) out[o2] += v * K[i * O + o2]; }
+      if (relu) for (var k = 0; k < O; k++) if (out[k] < 0) out[k] = 0;
+      return out;
+    }
+    function run(pixels) {
+      var x = new Float32Array(784); for (var i = 0; i < 784; i++) x[i] = pixels[i] / 65025;
+      var H = 28, W = 28, C = 1;
+      [['conv1_1','bn1_1','conv1_2','bn1_2',32],['conv2_1','bn2_1','conv2_2','bn2_2',64],['conv3_1','bn3_1','conv3_2','bn3_2',128]].forEach(function (s) {
+        var O = s[4];
+        x = bn(conv(x, H, W, C, P[s[0] + '.kernel'], P[s[0] + '.bias'], O), 0, s[1]); C = O;
+        x = bn(conv(x, H, W, C, P[s[2] + '.kernel'], P[s[2] + '.bias'], O), 0, s[3]);
+        x = pool(x, H, W, C); H = H >> 1; W = W >> 1;
+      });
+      x = bn(conv(x, H, W, C, P['conv4.kernel'], P['conv4.bias'], 256), 0, 'bn4');
+      var n = H * W, g = new Float32Array(256);
+      for (var p = 0; p < n; p++) for (var c = 0; c < 256; c++) g[c] += x[p * 256 + c] / n;
+      var z = dense(dense(dense(g, 'fc1', true), 'fc2', true), 'output', false);
+      var mx = Math.max.apply(null, z), e = Array.prototype.map.call(z, function (v) { return Math.exp(v - mx); });
+      var s = e.reduce(function (a, b) { return a + b; }, 0);
+      return e.map(function (v) { return v / s; });
+    }
+
+    function draw(canvas, pixels) {
+      var ctx = canvas.getContext('2d'), img = ctx.createImageData(28, 28);
+      for (var i = 0; i < 784; i++) { var v = pixels[i]; img.data[i*4] = v; img.data[i*4+1] = v; img.data[i*4+2] = v; img.data[i*4+3] = 255; }
+      ctx.putImageData(img, 0, 0);
+    }
+    function select(i) {
+      selected = i;
+      Array.prototype.forEach.call(document.querySelectorAll('#grid button'), function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      var px = samples.subarray(i * 784, (i + 1) * 784);
+      draw(document.getElementById('view'), px);
+      var probs = run(px), order = probs.map(function (p, k) { return [p, k]; }).sort(function (a, b) { return b[0] - a[0]; });
+      var top = order[0], guess = LETTERS[top[1]], truth = labels[i];
+      document.getElementById('letter').textContent = guess;
+      document.getElementById('verdict').textContent = (guess === truth ? 'Correct' : 'Wrong') + ' · the true label is ' + truth + ' · confidence ' + Math.round(top[0] * 100) + '%';
+      document.getElementById('bars').innerHTML = order.slice(0, 5).map(function (o) {
+        return '<li><b>' + LETTERS[o[1]] + '</b><span class="track"><span class="fill" style="display:block;width:' + (o[0] * 100).toFixed(1) + '%"></span></span><span>' + (o[0] * 100).toFixed(1) + '%</span></li>';
+      }).join('');
+    }
+
+    Promise.all([
+      fetch('weights.json').then(function (r) { return r.json(); }),
+      fetch('weights.bin').then(function (r) { return r.arrayBuffer(); }),
+      fetch('samples.bin').then(function (r) { return r.arrayBuffer(); }),
+      fetch('samples.json').then(function (r) { return r.json(); })
+    ]).then(function (res) {
+      var all = new Float32Array(res[1]);
+      res[0].forEach(function (m) { var n = m[2].reduce(function (a, b) { return a * b; }, 1); P[m[0] + '.' + m[1]] = all.subarray(m[3], m[3] + n); });
+      samples = new Uint8Array(res[2]); labels = res[3];
+      var grid = document.getElementById('grid');
+      for (var i = 0; i < labels.length; i++) {
+        var b = document.createElement('button'), c = document.createElement('canvas');
+        c.width = 28; c.height = 28; draw(c, samples.subarray(i * 784, (i + 1) * 784));
+        b.type = 'button'; b.setAttribute('aria-label', 'Test image ' + (i + 1)); b.setAttribute('aria-pressed', 'false');
+        b.appendChild(c); (function (k) { b.addEventListener('click', function () { select(k); }); })(i); grid.appendChild(b);
+      }
+      var r = document.getElementById('rand'); r.style.display = '';
+      r.addEventListener('click', function () { select(Math.floor(Math.random() * labels.length)); });
+      select(Math.floor(Math.random() * labels.length));
+    }).catch(function () {
+      document.getElementById('verdict').textContent = 'Could not load the model. Check your connection and reload.';
+    });
+  })();
+  </script>
+</body>
+</html>
