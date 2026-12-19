@@ -39,7 +39,7 @@
     <p class="note">A convolutional network trained on the Sign Language MNIST dataset reads 28×28 grayscale images of ASL letters. It runs here in your browser: the weights (2.5&nbsp;MB) are loaded once and nothing is sent anywhere. J and Z are not in the dataset because they involve motion.</p>
 
     <h2 id="pick-title" style="margin-top:1.5rem">Pick a test image</h2>
-    <p class="note">These are 72 images from the dataset's test split, three per letter.</p>
+    <p class="note">These are 72 images from the dataset's test file, three per letter.</p>
     <div class="grid" id="grid" role="group" aria-labelledby="pick-title"></div>
 
     <section class="result" aria-live="polite">
@@ -55,7 +55,7 @@
       <button class="btn" id="rand" type="button" style="display:none">Try a random one</button>
       <a class="btn ghost" href="https://github.com/nidhik5/Sign_to_text">View the code on GitHub</a>
     </div>
-    <p class="note" style="margin-top:1.2rem">Accuracy on this test split is 99.9% (the figure from the repository's training notebook, which I reproduced here). Photos from a webcam look quite different from this dataset, so I only offer its own images.</p>
+    <p class="note" style="margin-top:1.2rem">The model scores 99.9% on this dataset's test file, but that same file was also used to pick the best checkpoint during training, so treat it as a validation figure rather than an independent test. Photos from a webcam look quite different from this dataset, so I only offer its own images.</p>
   </main>
 
   <script>
