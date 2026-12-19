@@ -235,8 +235,10 @@ a.tile:hover { outline: 3px solid var(--deep); }
 .tile h3 { font-size: 1.25rem; margin: .8rem 0 .4rem; }
 .tile p { margin: 0; font-size: 1rem; }
 
-.post { display: block; background: var(--rose); padding: 1.8rem; text-decoration: none; color: var(--ink); }
+.post { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); gap: 1.8rem; align-items: center; background: var(--rose); padding: 1.4rem; text-decoration: none; color: var(--ink); }
 .post:hover { outline: 3px solid var(--rose-d); }
+.post img { width: 100%; height: auto; border-radius: 12px; background: #fff; display: block; }
+@media (max-width: 720px) { .post { grid-template-columns: 1fr; } }
 .post .pill { background: #fff; }
 .post h3 { font-size: clamp(1.4rem, 3.5vw, 2rem); margin: .8rem 0 1rem; }
 .post .more { margin: 0; color: var(--rose-d); }
