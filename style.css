@@ -277,3 +277,6 @@ footer p { margin: 0 0 .4rem; }
 .project .plinks { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
 .project .plinks .code { text-decoration: none; }
 .project .plinks .code:hover { text-decoration: underline; }
+
+.post .post-meta { color: var(--rose-d); font-size: .9rem; font-weight: 700; margin: 0 0 .6rem; }
+.post .post-sum { color: var(--ink); font-size: 1rem; margin: 0 0 1rem; }
