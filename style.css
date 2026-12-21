@@ -280,3 +280,15 @@ footer p { margin: 0 0 .4rem; }
 
 .post .post-meta { color: var(--rose-d); font-size: .9rem; font-weight: 700; margin: 0 0 .6rem; }
 .post .post-sum { color: var(--ink); font-size: 1rem; margin: 0 0 1rem; }
+
+/* Latest news: SMILE preprint (Dec 2026) */
+.news { display: block; max-width: 34rem; margin-bottom: 1rem; padding: .6rem 1rem; background: #fff; border: 2px solid var(--lav-d);
+  border-radius: 14px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; line-height: 1.45; }
+.news:hover { background: var(--lav); }
+.news-tag { display: inline-block; margin-right: .4rem; background: var(--lav-d); color: #fff; font-weight: 800; font-size: .8rem; padding: .1rem .6rem; border-radius: 99px; white-space: nowrap; }
+.hack.feature { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1.2rem; align-items: start; scroll-margin-top: 5rem; }
+.hack.feature .hack-photos { margin-bottom: 0; }
+.hack.feature .hack-photos img { height: 260px; }
+.feature-text { display: flex; flex-direction: column; }
+.feature-text .actions { margin-top: .4rem; }
+@media (max-width: 760px) { .hack.feature { grid-template-columns: 1fr; } .hack.feature .hack-photos img { height: 160px; } }

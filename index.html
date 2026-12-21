@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://nidhik5.github.io/portfolio/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Nidhi Kadam: computational biology and medical AI">
-  <meta property="og:description" content="Case studies of models that failed in instructive ways, plus research, hackathons and projects.">
+  <meta property="og:description" content="New: the SMILE preprint on bioRxiv, a vision-language model for tumor images. Plus case studies of models that failed in instructive ways, research, hackathons and projects.">
   <meta property="og:url" content="https://nidhik5.github.io/portfolio/">
   <meta property="og:image" content="https://nidhik5.github.io/portfolio/img/og-card.png">
   <meta property="og:image:width" content="1200">
@@ -46,6 +46,7 @@
     <!-- HERO -->
     <section class="hero">
       <div class="hero-text">
+        <a class="news" href="#preprint"><span class="news-tag">New · Dec 2026</span> Our SMILE preprint is out on bioRxiv: a vision-language model you can talk to about tumor images <span aria-hidden="true">→</span></a>
         <p class="pill lav">Spatial biology · Vision-language models · Oncology</p>
         <h1>I teach models to read tumors, then try to <mark>break them</mark>.</h1>
         <p class="lead">I'm finishing an MS in Applied Data Science at the University of Chicago. This page collects case studies of models that failed in instructive ways, along with my research, hackathons and projects.</p>
@@ -77,7 +78,7 @@
       <div class="card peach">
         <h2>Before that</h2>
         <p><strong>Research Intern, Dana-Farber Cancer Institute</strong></p>
-        <p>Jun–Sep 2026. Built multiplex-immunofluorescence pipelines for lung-cancer tissue, developed a vision-language model for tumor images, and fine-tuned open LLMs for oncology question answering.</p>
+        <p>Jun–Sep 2026. Built multiplex-immunofluorescence pipelines for lung-cancer tissue, developed a vision-language model for tumor images, and fine-tuned open LLMs for oncology question answering. Co-author of the <a href="#preprint">SMILE preprint</a> (bioRxiv, Dec 2026).</p>
       </div>
       <div class="card sky">
         <h2>Studying</h2>
@@ -208,6 +209,21 @@
       <h2 class="section-title">Research</h2>
       <p class="section-sub">Posters, competitions, conferences and papers.</p>
       <div class="hacks">
+        <article class="hack lav feature" id="preprint">
+          <div class="hack-photos two">
+            <img src="img/he-lung.jpg" alt="Lung tumor tissue stained pink and purple" loading="lazy">
+            <img src="img/hela-fluor.jpg" alt="Fluorescent cells with glowing nuclei" loading="lazy">
+          </div>
+          <div class="feature-text">
+            <span class="badge">New preprint · Dec 2026</span>
+            <h3>SMILE: a vision-language model you can talk to about tumor images</h3>
+            <p class="meta">bioRxiv · posted Dec 20, 2026 · Dana-Farber Cancer Institute (Michor Lab)</p>
+            <p><a href="https://doi.org/10.64898/2026.12.12.773501"><em>Spatial Multiplex Immunofluorescence Language Engine (SMILE) facilitates conversation-based proteomics imaging analysis.</em></a> Dyer EC, Schurch M, <strong>Kadam N</strong>, Lotter W, Durkee MS, Pearson AT, Michor F.</p>
+            <p>Reading multiplex immunofluorescence images of tumors usually takes computational expertise. SMILE is a conversational vision-language model that describes how immune and tumor cells are arranged in the tissue. It was trained on text built from 13 measured spatial metrics across 589 lung-cancer images from 546 patients, and it described spatial organization more accurately than its base model (mean F1 gain 0.31), including on an external 55-patient cohort imaged on a different platform (gain 0.26).</p>
+            <p><strong>My part:</strong> multiplex-immunofluorescence image pipelines and cell segmentation, porting the model to external cohorts, saliency tooling to check what it looks at, and drafting computational methods and results. Third author; second author on the Cell Press abstract.</p>
+            <p class="actions"><a class="btn" href="https://doi.org/10.64898/2026.12.12.773501">Read the preprint</a></p>
+          </div>
+        </article>
         <article class="hack rose">
           <div class="hack-photos wide">
             <img src="img/res-msr-workshop.jpg" alt="Presenting a research poster on spatial dissection of the triple-negative breast cancer microenvironment using CODEX multiplex imaging" loading="lazy">
@@ -263,7 +279,7 @@
           <span class="badge">More research</span>
           <h3>Papers, posters and reviewing</h3>
           <ul class="pubs">
-            <li><strong>New preprint (bioRxiv, Dec 2026):</strong> <a href="https://doi.org/10.64898/2026.12.12.773501"><em>Spatial Multiplex Immunofluorescence Language Engine (SMILE) facilitates conversation-based proteomics imaging analysis</em></a>. Dyer, Schurch, <strong>Kadam</strong>, et al. A conversational vision-language model that describes the spatial organization of lung-cancer multiplex immunofluorescence images. Third author; second author on the Cell Press abstract.</li>
+            <li>bioRxiv 2026: <a href="#preprint"><em>SMILE</em></a>, conversation-based analysis of tumor imaging (third author; see above).</li>
             <li>IEEE FMLDS 2024: <em>Enhanced Sign Language Interpretation with Multi-Headed CNN &amp; LLM</em> (cited 4×).</li>
             <li><em>MotionScript: Sign Language to Voice Converter</em>, International Journal of Computer Applications.</li>
             <li>Reviewer for an ICML workshop and INSTCon 2026.</li>
