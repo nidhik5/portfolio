@@ -282,10 +282,14 @@ footer p { margin: 0 0 .4rem; }
 .post .post-sum { color: var(--ink); font-size: 1rem; margin: 0 0 1rem; }
 
 /* Latest news: SMILE preprint (Dec 2026) */
-.news { display: block; max-width: 34rem; margin-bottom: 1rem; padding: .6rem 1rem; background: #fff; border: 2px solid var(--lav-d);
-  border-radius: 14px; color: var(--ink); text-decoration: none; font-weight: 600; font-size: .95rem; line-height: 1.45; }
-.news:hover { background: var(--lav); }
-.news-tag { display: inline-block; margin-right: .4rem; background: var(--lav-d); color: #fff; font-weight: 800; font-size: .8rem; padding: .1rem .6rem; border-radius: 99px; white-space: nowrap; }
+.band { display: block; background: var(--lav-d); color: #fff; text-decoration: none;
+  background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 14px, transparent 14px 28px); }
+.band:hover { background-color: #4a3285; }
+.band-inner { max-width: 1400px; margin: 0 auto; padding: 1rem 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: .5rem 1rem; text-align: center; font-size: 1.05rem; line-height: 1.4; }
+.band-tag { background: #fff; color: var(--lav-d); font-weight: 800; font-size: .82rem; padding: .15rem .75rem; border-radius: 99px; white-space: nowrap; }
+.band-text strong { font-weight: 800; }
+.band-cta { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .hack.feature { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 1.2rem; align-items: start; scroll-margin-top: 5rem; }
 .hack.feature .hack-photos { margin-bottom: 0; }
 .hack.feature .hack-photos img { height: 260px; }
